@@ -1,0 +1,429 @@
+/* 1. Remove the browser's default spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  --button-color: #d92b1a;
+  --purple: #5b1fa8;
+  --text-dark: #2b2b2b;
+}
+
+/* 3. The space around the card */
+body {
+  background-color:whitesmoke ;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 0 20px 20px ;
+  min-height: 100vh;
+
+}
+
+
+
+
+/* 4. The big card with the white church photo */
+.page {
+  max-width: 100%;
+  margin: 0 auto;              /* centres the card */
+  min-height: 95vh;
+  border-radius: 14px;
+  overflow: hidden;            /* keeps the photo inside the rounded corners */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+background-image: linear-gradient(90deg, rgba(226, 222, 222, 0.92), rgba(2, 2, 2, 0.6) 10%, transparent 60%), url("images/church-bg.jpeg"), linear-gradient(120deg, #121212, #3a2a1a);
+  background-size: cover;      /* photo fills the whole card */
+  background-position: center;
+  border-top: rgb(197, 252, 78) solid 1px;
+
+  display: flex;
+  flex-direction: column;      /* nav on top, words below */
+}
+
+
+/* .page::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 5, 5, 0.5);
+} */
+
+/* 5. Navigation bar */
+.navbar {
+position: sticky;
+top: 0;
+z-index: 100;
+justify-content: space-between;
+display: flex;
+align-items: center;
+padding: 10px 24px;
+background: rgb(241, 241, 232);
+backdrop-filter: blur(8px);
+box-shadow: 0 2px 14px  rgba(46, 16 , 112, 0.12);
+}
+
+.seal img {
+  height: 60px;
+  width: 60px;
+  border-radius: 50%;
+  display: block;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 15px;
+}
+
+.menu a:hover {
+  color: var(--purple);
+}
+
+/* 6. Buttons */
+.btn {
+  display: inline-block;
+  background: rgb(134, 80, 184);
+  color: #fff !important;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.btn-small {
+  padding: 9px 18px;
+  font-size: 14px;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+/* 7. Main words */
+.hero {
+  flex: 1;                     /* takes all the space under the nav */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;   /* pushes the words down */
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px 60px;
+}
+
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 54px;
+  line-height: 1.2;
+  color: black;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+}
+
+.hero p {
+  color: var(--text-dark);
+  font-size: 17px;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+/* 8. Phone screens */
+@media (max-width: 700px) {
+  .menu a:not(.btn) {
+    display: none;
+  }
+  .hero h1 {
+    font-size: 26px;
+  }
+}
+
+/* ========== NEW STUFF ========== */
+
+/* Smooth scrolling when a menu link is tapped */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top:90px ;
+}
+
+/* More colours for the new sections */
+:root {
+  --deep: #2e1070;          /* very dark purple */
+  --soft: #f1edfb;          /* light purple background */
+  --gold: #b8913a;
+}
+
+/* Helper box: keeps content centred and not too wide */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Titles used by many sections */
+.section-title {
+  font-family: Georgia, "Times New Roman", serif ;
+  font-size: 44px;
+  color: var(--deep);
+  text-align: center;
+  margin-bottom: 12px;
+ 
+  letter-spacing: 1px;
+}
+
+.section-sub {
+  text-align: center;
+  color: var(--text-dark);
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 600px;
+  margin: 0 auto 36px;
+}
+
+/* ---------- INTRO SECTION ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* two equal columns: words | picture */
+  gap: 40px;
+  align-items: center;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--soft);
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+}
+
+.intro-text h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 42px;
+  line-height: 1.15;
+  color: var(--deep);
+  margin-bottom: 18px;
+}
+
+.intro-text p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-dark);
+  margin-bottom: 26px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;     /* buttons drop to the next line if no space */
+  gap: 14px;
+}
+
+.btn-purple {
+  background: var(--purple);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold) !important;
+  border: 2px solid var(--gold);
+}
+
+.intro-image {
+  position: relative;           /* lets the caption sit on top of the picture */
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(46, 16, 112, 0.25);
+}
+
+.intro-image img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;            /* crops the photo nicely, never stretches it */
+  display: block;
+  transition: transform 0.5s;
+}
+
+.intro-image:hover img {
+  transform: scale(1.05);       /* gentle zoom when you hover */
+}
+
+.caption {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  color: #fff;
+  font-size: 18px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- WELCOME SECTION ---------- */
+.welcome {
+  background: #caf7f7;
+  padding: 70px 0;
+  border-left: 2px solid rgb(173, 162, 162);
+}
+
+.two-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 22px;
+  display: block;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.photo-card:hover img {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(46, 16, 112, 0.25);
+}
+
+.photo-card h3 {
+  color: black;
+  font-size: 20px;
+  margin-top: 14px;
+}
+
+/* ---------- MINISTRIES ---------- */
+.ministries {
+  background: var(--soft);
+  padding: 70px 0;
+}
+
+.ministry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);   /* 4 cards in a row */
+  gap: 20px;
+}
+
+.ministry-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 30px 16px;
+  text-align: center;
+  border-bottom: 4px solid transparent;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.ministry-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(46, 16, 112, 0.15);
+}
+
+.ministry-card svg {
+  width: 42px;
+  height: 42px;
+  color: var(--purple);
+  margin-bottom: 14px;
+}
+
+.ministry-card h3 {
+  color: var(--deep);
+  font-size: 18px;
+}
+
+/* ---------- WORSHIP ---------- */
+.worship {
+  background: #fff;
+  padding: 70px 0;
+}
+
+.service-box {
+  display: block;
+  max-width: 700px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, var(--deep), var(--purple));
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  padding: 30px 20px;
+  border-radius: 20px;
+  transition: transform 0.3s;
+}
+
+.service-box:hover {
+  transform: scale(1.03);
+}
+
+.service-box strong {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.service-box span {
+  color: #e6c878;      /* soft gold */
+  font-size: 17px;
+}
+
+/* ---------- 9. FOOTER ---------- */
+.footer {
+  background: #1d0a4a;
+  color: #fff;
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: 10px;
+}
+
+.footer-logo {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  margin-bottom: 14px;
+}
+
+.footer h3 {
+  font-size: 17px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.footer p {
+  color: var(--light-gold);
+  margin-bottom: 12px;
+}
+
+.footer small {
+  color: #cfc5ee;
+}
+
+/* ---------- PHONE SCREENS ---------- */
+@media (max-width: 800px) {
+  .intro {
+    grid-template-columns: 1fr;          /* one column: words, then picture */
+  }
+  .intro-text h2 {
+    font-size: 30px;
+  }
+  .intro-image img {
+    height: 260px;
+  }
+  .ministry-grid {
+    grid-template-columns: 1fr 1fr;      /* 2 cards per row */
+  }
+  .photo-card img {
+    height: 170px;
+  }
+  .section-title {
+    font-size: 28px;
+  }
+}
